@@ -43,8 +43,22 @@ bad7=$(grep -n '개인정보를 수집하지 않습니다' $F | grep -v '금융�
 [[ -z "$bad7" ]] && ok 'T7 사실과 다른 단정이 없다' || no "T7 🔴 단정이 남아 있다: $bad7"
 
 # T8 최종 수정일이 갱신됐다
-grep -q '최종 수정일: 2026년 9월 5일' $F && ok 'T8 최종 수정일이 갱신됐다' || no 'T8 최종 수정일이 낡았다'
+grep -q '최종 수정일: 2026년 11월 29일' $F && ok 'T8 최종 수정일이 갱신됐다' || no 'T8 최종 수정일이 낡았다'
 
 echo
+# T-EN 🔴 영문 요약이 한글 본문과 모순되지 않는다 (2026-11-29)
+#   한글 본문은 Firebase Analytics·Crashlytics 와 Google 위탁을 밝히는데 영문 요약이
+#   「분석 없음 · 크래시 보고 없음 · 제3자 공유 없음」이라고 적고 있었다. 9월 5일에
+#   한글만 고치고 영문을 빠뜨렸다.
+if grep -q 'Firebase' $F; then
+  en=$(sed -n '/English Summary/,$p' $F)
+  echo "$en" | grep -qiE 'no analytics|no crash reporting|transferred internationally' \
+    && no 'T-EN 🔴 영문 요약이 「분석 없음/크래시 보고 없음/국외 이전 없음」이라고 적었는데 한글 본문은 Firebase 를 밝힌다' \
+    || ok 'T-EN 영문 요약이 Firebase 수집을 부정하지 않는다'
+  echo "$en" | grep -q 'Firebase' \
+    && ok 'T-EN 영문 요약이 Firebase 를 밝힌다' \
+    || no 'T-EN 영문 요약에 Firebase 언급이 없다'
+fi
+
 echo "═══ $pass/$((pass+fail)) ═══"
 [[ $fail -eq 0 ]]
