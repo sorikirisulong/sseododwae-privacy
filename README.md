@@ -1,6 +1,6 @@
-# 써도돼 — 개인정보처리방침
+# 이만큼써 — 개인정보처리방침
 
-가계 관리 앱 **써도돼(sseododwae)** 의 개인정보처리방침을 게시하는 저장소입니다.
+가계 관리 앱 **이만큼써(com.sseododwae.sseododwae)** 의 개인정보처리방침을 게시하는 저장소입니다.
 
 - 게시 주소: https://sorikirisulong.github.io/sseododwae-privacy/
 - 내용 파일: [`index.html`](index.html)
