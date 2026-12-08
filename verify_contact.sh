@@ -63,5 +63,10 @@ if grep -q 'Firebase' $F; then
     || no 'T-EN 영문 요약에 Firebase 언급이 없다'
 fi
 
+# T9 클립보드 읽기(문자 붙여넣기) 고지가 한글·영문 양쪽에 있다
+[[ $(grep -c '문자 붙여넣기' $F) -ge 2 ]] && grep -q 'paste message' $F \
+  && ok 'T9 클립보드 읽기 고지가 한글·영문에 있다' \
+  || no 'T9 🔴 클립보드 읽기 고지가 빠졌다 — 앱 동작과 방침이 갈린다'
+
 echo "═══ $pass/$((pass+fail)) ═══"
 [[ $fail -eq 0 ]]
