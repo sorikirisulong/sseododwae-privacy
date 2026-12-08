@@ -43,10 +43,10 @@ bad7=$(grep -n '개인정보를 수집하지 않습니다' $F | grep -v '금융�
 [[ -z "$bad7" ]] && ok 'T7 사실과 다른 단정이 없다' || no "T7 🔴 단정이 남아 있다: $bad7"
 
 # T8 최종 수정일이 갱신됐다
-grep -q '최종 수정일: 2026년 12월 8일' $F && ok 'T8 최종 수정일이 갱신됐다' || no 'T8 최종 수정일이 낡았다'
+grep -q '최종 수정일: 2026년 12월 9일' $F && ok 'T8 최종 수정일이 갱신됐다' || no 'T8 최종 수정일이 낡았다'
 
 # T8b 영문 요약의 최종 수정일이 한글 본문과 같다 (2026-12-05 — 한글만 고치고 영문을 빠뜨렸다)
-grep -q 'Last updated: December 8, 2026' $F && ok 'T8b 영문 최종 수정일이 한글과 같다' || no 'T8b 영문 최종 수정일이 한글과 다르다'
+grep -q 'Last updated: December 9, 2026' $F && ok 'T8b 영문 최종 수정일이 한글과 같다' || no 'T8b 영문 최종 수정일이 한글과 다르다'
 
 echo
 # T-EN 🔴 영문 요약이 한글 본문과 모순되지 않는다 (2026-11-29)
@@ -67,6 +67,13 @@ fi
 [[ $(grep -c '문자 붙여넣기' $F) -ge 2 ]] && grep -q 'paste message' $F \
   && ok 'T9 클립보드 읽기 고지가 한글·영문에 있다' \
   || no 'T9 🔴 클립보드 읽기 고지가 빠졌다 — 앱 동작과 방침이 갈린다'
+
+# T10 위젯·말로 입력 고지가 한글·영문 양쪽에 있고, 마이크 권한을 요청하지 않는다는 말이 있다
+[[ $(grep -c '홈 화면 위젯' $F) -ge 2 ]] && grep -q 'home-screen widget' $F \
+  && [[ $(grep -c '말로 입력' $F) -ge 2 ]] && grep -q 'voice input' $F \
+  && grep -q '마이크(녹음) 권한을 요청하지 않습니다' $F && grep -q 'does <strong>not</strong> request the microphone permission' $F \
+  && ok 'T10 위젯·말로 입력 고지가 한글·영문에 있다' \
+  || no 'T10 🔴 위젯·말로 입력 고지가 빠졌다 — 앱 동작과 방침이 갈린다'
 
 echo "═══ $pass/$((pass+fail)) ═══"
 [[ $fail -eq 0 ]]
