@@ -130,6 +130,7 @@
   <li><strong>클립보드에서 읽은 내용</strong> (§4-1 — 기기 안에서 해석만 하고 저장·전송하지 않습니다)</li>
   <li><strong>음성·마이크 입력</strong> (§4-3 — 마이크 권한을 요청하지 않으며, 앱이 소리를 녹음하거나 저장하지 않습니다)</li>
   <li><strong>홈 화면 위젯에 표시되는 금액</strong> (§4-2 — 기기 안 앱 전용 저장소에만 두며 서버로 보내지 않습니다)</li>
+  <li><strong>반복 지출 찾기·결산 카드에 쓰인 내용</strong> (§4-4 — 이미 기기에 저장된 지출을 기기 안에서만 읽으며 서버로 보내지 않습니다)</li>
   <li>결제 수단 정보 (카드번호 등은 Google Play가 직접 처리하며 본 앱은 접근하지 않습니다)</li>
   <li><strong>이용자가 입력한 금액·메모·지출명·카테고리명</strong></li>
 </ul>
@@ -209,6 +210,21 @@
   <tr><th>마이크 권한</th><td>본 앱은 <strong>마이크(녹음) 권한을 요청하지 않습니다.</strong> 소리는 기기의 음성 서비스(예: Google 음성 인식)가 처리하고, 앱은 그 결과 <strong>문장 한 건만</strong> 전달받습니다. 음성 서비스의 처리에는 해당 제공사(기기에 설치된 음성 인식 서비스)의 개인정보처리방침이 적용되며, 이는 본 앱의 수집이 아닙니다.</td></tr>
   <tr><th>보관</th><td>말한 문장은 저장하지 않으며 서버·분석 도구로 보내지 않습니다. 입력칸에 채워진 값을 이용자가 확인하고 직접 저장했을 때에만 일반 지출 기록(§3)으로 기기에 저장됩니다.</td></tr>
   <tr><th>자동 기록</th><td>없습니다. 입력칸을 채우기만 하며 저장은 이용자가 직접 합니다.</td></tr>
+</table>
+</div>
+
+<h3>4-4. 반복 지출 찾기와 결산 카드</h3>
+<p>
+  리포트 화면에는 <strong>「매달 나가는 것 같아요」</strong>(반복 지출) 카드가 있고, 끝난 주기에는 <strong>「결산 카드 만들기」</strong>가 있습니다.
+  두 기능 모두 <strong>이미 기기에 저장된 지출 기록만</strong> 기기 안에서 읽으며, 새로 수집하는 정보가 없습니다.
+</p>
+<div class="scroll">
+<table>
+  <tr><th>반복 지출</th><td>같은 메모가 매달 비슷한 날·금액으로 3번 이상 기록되면 한 줄로 보여 줍니다. 계산은 기기 안에서만 하며 서버·분석 도구로 보내지 않습니다. 이용자가 「이건 아니에요」로 뺀 항목의 이름은 기기에만 저장되고, 앱 데이터 초기화 시 함께 지워집니다.</td></tr>
+  <tr><th>결제 전날 알림</th><td>이용자가 직접 켠 경우에만, 결제 전날 저녁에 기기에서 만든 알림을 한 번 보냅니다. 알림에는 <strong>금액과 항목 이름을 싣지 않습니다.</strong> 기본은 꺼짐입니다.</td></tr>
+  <tr><th>결산 카드</th><td>이용자가 「공유하기」를 <strong>누른 순간에만</strong> 카드 이미지를 만들어 기기의 공유 창을 엽니다. 앱이 어디로 보내지 않으며, 어느 앱으로 보낼지는 이용자가 고릅니다. 금액은 기본으로 가려지고 이용자가 켠 경우에만 이미지에 들어갑니다.</td></tr>
+  <tr><th>보관</th><td>만든 이미지는 앱의 임시(캐시) 폴더에만 두고 다음 공유 때·24시간이 지난 뒤 앱을 시작할 때·앱 데이터 초기화 때 지웁니다. 백업 대상이 아닙니다.</td></tr>
+  <tr><th>권한</th><td>추가 권한을 요청하지 않습니다 (저장소·사진 접근 권한 없음).</td></tr>
 </table>
 </div>
 
@@ -311,6 +327,7 @@
   <li>The add-expense screen has a "paste message" button. Only when you tap it, the app reads the text you copied to the clipboard, extracts the amount, date and merchant on your device, and fills the form. The copied text is not stored, not sent anywhere, and nothing is saved until you save it yourself. The app does not request SMS permission and cannot read your inbox.</li>
   <li>An optional <strong>home-screen widget</strong> shows today's spendable amount. The text it shows is computed on your device, kept in the app's private storage, excluded from backups, and never sent anywhere. It does not show your savings goal amount or name. The widget's "+" button, the notification's add-expense button and the launcher shortcut only open the add-expense screen.</li>
   <li>The add-expense screen has a "voice input" button. Only when you tap it, the device's <strong>system speech-recognition window</strong> opens and the app receives the recognized sentence to fill the form. The app does <strong>not</strong> request the microphone permission, does not record audio, and does not store or send the sentence; nothing is saved until you save it yourself. Audio is processed by the device's speech service under its provider's own policy.</li>
+  <li>The report screen can show <strong>recurring spending</strong> found on your device from entries you already saved, and a completed cycle can be turned into a <strong>share card</strong>. Nothing new is collected or sent anywhere; the optional reminder the day before a recurring charge is generated on your device and shows no amount or name; the card image is created only when you tap share, kept in the app's cache and deleted later, amounts are hidden by default, and no extra permission is requested.</li>
   <li>Subscription payments are processed entirely by Google Play and the App Store. The app never accesses or stores your payment details; it stores only whether a subscription is active, on your device.</li>
   <li>We do not sell your data. Google LLC processes the usage and crash data above on our behalf and may do so in data centers in the United States and other countries.</li>
   <li>Deleting the app permanently removes all data it stored on your device.</li>

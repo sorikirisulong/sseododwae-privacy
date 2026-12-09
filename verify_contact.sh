@@ -75,5 +75,13 @@ fi
   && ok 'T10 위젯·말로 입력 고지가 한글·영문에 있다' \
   || no 'T10 🔴 위젯·말로 입력 고지가 빠졌다 — 앱 동작과 방침이 갈린다'
 
+# T11 반복 지출·결산 카드 고지가 한글·영문 양쪽에 있고, 금액·이름을 알림에 싣지 않으며 추가 권한이 없다는 말이 있다
+[[ $(grep -c '결산 카드' $F) -ge 3 ]] && grep -q 'share card' $F \
+  && grep -q '반복 지출' $F && grep -q 'recurring spending' $F \
+  && grep -q '알림에는 <strong>금액과 항목 이름을 싣지 않습니다.</strong>' $F && grep -q 'shows no amount or name' $F \
+  && grep -q '저장소·사진 접근 권한 없음' $F \
+  && ok 'T11 반복 지출·결산 카드 고지가 한글·영문에 있다' \
+  || no 'T11 🔴 반복 지출·결산 카드 고지가 빠졌다 — 앱 동작과 방침이 갈린다'
+
 echo "═══ $pass/$((pass+fail)) ═══"
 [[ $fail -eq 0 ]]
